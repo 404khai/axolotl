@@ -1,0 +1,325 @@
+:root {
+    --bg-color: #F4F2ED;
+    --text-color: #1A1A1A;
+    --text-muted: #555555;
+    --accent-black: #000000;
+    --grid-line: #E5E3DE;
+    --input-bg: #1F1F1F;
+    --input-text: #A0A0A0;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-serif: 'Newsreader', serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    font-family: var(--font-sans);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Background Grid */
+.background-grid {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-auto-rows: 200px;
+    z-index: 0;
+    pointer-events: none;
+    padding: 0 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.grid-item {
+    border: 1px solid rgba(0,0,0,0.03);
+    border-radius: 4px;
+    margin: 4px;
+}
+
+/* Content Wrapper */
+.content-wrapper {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1200px;
+    padding: 0 40px;
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 0;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.logo svg {
+    width: 28px;
+    height: 28px;
+    color: var(--accent-black);
+}
+
+nav {
+    display: flex;
+    gap: 24px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-size: 14px;
+}
+
+.auth-buttons {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.login {
+    text-decoration: none;
+    color: var(--text-color);
+}
+
+.btn-primary {
+    background-color: var(--accent-black);
+    color: white;
+    text-decoration: none;
+    padding: 10px 16px;
+    border-radius: 4px;
+    font-weight: 500;
+    transition: opacity 0.2s;
+}
+
+.btn-primary:hover {
+    opacity: 0.8;
+}
+
+/* Main Content */
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 80px;
+    text-align: center;
+}
+
+/* Hero Badge */
+.hero-badge {
+    background-color: white;
+    border: 1px solid #EAEAEA;
+    border-radius: 4px;
+    padding: 4px 4px 4px 12px;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.hero-badge span {
+    color: #666;
+}
+
+.try-now {
+    background-color: var(--accent-black);
+    color: white;
+    text-decoration: none;
+    padding: 4px 10px;
+    border-radius: 2px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Headline */
+.headline {
+    font-size: 64px;
+    line-height: 1.1;
+    margin-bottom: 24px;
+    font-weight: 400;
+    letter-spacing: -1px;
+}
+
+.headline .sans {
+    font-family: var(--font-sans);
+    font-weight: 400;
+}
+
+.headline .serif {
+    font-family: var(--font-serif);
+    font-style: italic; /* The image looks slightly italic or just a nice serif */
+    font-style: normal; /* Actually looks normal but distinct */
+}
+
+.subheadline {
+    font-size: 16px;
+    color: var(--text-muted);
+    max-width: 500px;
+    line-height: 1.6;
+    margin-bottom: 40px;
+}
+
+/* Interactive Input */
+.interactive-input {
+    background-color: var(--input-bg);
+    width: 100%;
+    max-width: 680px;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: left;
+    margin-bottom: 32px;
+    position: relative;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.input-placeholder {
+    color: var(--input-text);
+    font-size: 15px;
+    margin-bottom: 60px; /* Space for controls */
+    font-family: var(--font-sans);
+    opacity: 0.8;
+}
+
+.cursor {
+    color: #4A90E2; /* Blue cursor */
+    font-weight: bold;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+.input-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.input-controls button {
+    background: none;
+    border: none;
+    color: #666;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 4px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.input-controls button:hover {
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+}
+
+.left-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.right-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.send-btn {
+    background-color: rgba(255,255,255,0.1) !important;
+    color: #fff !important;
+}
+
+/* Feature Tags */
+.feature-tags {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 80px;
+    width: 100%;
+    max-width: 680px;
+}
+
+.tag {
+    background-color: transparent;
+    border: 1px dashed #CCC;
+    border-radius: 4px;
+    padding: 10px 16px;
+    font-size: 13px;
+    color: #444;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: default;
+    font-family: 'Courier New', monospace; /* Looks monospaced in image */
+    background: rgba(255,255,255,0.5);
+}
+
+.tag i {
+    width: 16px;
+    height: 16px;
+    opacity: 0.7;
+}
+
+/* Trusted By */
+.trusted-by {
+    margin-top: 40px;
+    padding-bottom: 60px;
+    width: 100%;
+}
+
+.trusted-by p {
+    font-size: 18px;
+    margin-bottom: 40px;
+    color: var(--text-color);
+}
+
+.logos-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px 50px;
+    max-width: 800px;
+    margin: 0 auto;
+    opacity: 0.6;
+}
+
+.logo-text {
+    font-weight: 600;
+    font-size: 16px;
+    color: #555;
+    display: flex;
+    align-items: center;
+}
+
+/* Specific Logo Styles to mimic image */
+.logo-text:nth-child(1) { font-family: sans-serif; letter-spacing: -0.5px; } /* Twilio */
+.logo-text:nth-child(2) { font-family: sans-serif; letter-spacing: 2px; font-size: 12px; } /* SUPERHUMAN */
+.logo-text:nth-child(3) { font-family: serif; } /* Perplexity */
+.logo-text:nth-child(4) { font-weight: 700; } /* Vercel */
+
+/* Responsive */
+@media (max-width: 768px) {
+    .headline { font-size: 40px; }
+    .feature-tags { grid-template-columns: repeat(2, 1fr); }
+    nav { display: none; }
+    .background-grid { display: none; }
+}
